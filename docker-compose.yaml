@@ -4,9 +4,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: app
+      target: gateway
     environment:
-      APP_SERVICE: gateway
       configPath: /app/config.yaml
     restart: unless-stopped
     depends_on:
@@ -22,9 +21,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: app
+      target: meter
     environment:
-      APP_SERVICE: meter
       configPath: /app/config.yaml
     restart: unless-stopped
     depends_on:
@@ -44,9 +42,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: app
+      target: billing
     environment:
-      APP_SERVICE: billing
       configPath: /app/config.yaml
     restart: unless-stopped
     depends_on:
@@ -144,6 +141,7 @@ volumes:
 networks:
   project-net:
     driver: bridge
+
 
 
 
