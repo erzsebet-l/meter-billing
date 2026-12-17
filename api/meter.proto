@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package meter;
+option go_package = "github.com/erzsebet-l/meter-billing/internal/pb/meter;meterpb";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service MeterService {
+  rpc RegisterMeter(RegisterMeterRequest) returns (Meter) {
+    option (google.api.http) = { post: "/meters" body: "*" };
+  }
+  rpc GetMeter(GetMeterRequest) returns (Meter) {
+    option (google.api.http) = { get: "/meters/{meter_id}" };
+  }
+  rpc SubmitReading(SubmitReadingRequest) returns (Reading) {
+    option (google.api.http) = { post: "/readings" body: "*" };
+  }
+  rpc ListReadings(ListReadingsRequest) returns (ListReadingsResponse) {
+    option (google.api.http) = { get: "/meters/{meter_id}/readings" };
+  }
+  rpc CalculateCostNow(CalculateCostNowRequest) returns (CalculateCostNowResponse) {
+    option (google.api.http) = { post: "/meters/{meter_id}/calculate" body: "*" };
+  }
+}
+
+message RegisterMeterRequest { string meter_id = 1; }
+message GetMeterRequest { string meter_id = 1; }
+message Meter { string meter_id = 1; google.protobuf.Timestamp created_at = 2; }
+message SubmitReadingRequest { string meter_id = 1; double value = 2; }
+message Reading {
+  int64 id = 1;
+  string meter_id = 2;
+  double value = 3;
+  google.protobuf.Timestamp recorded_at = 4;
+  double previous_value = 5;
+  bool has_previous = 6;
+}
+message ListReadingsRequest { string meter_id = 1; }
+message ListReadingsResponse { repeated Reading readings = 1; }
+message CalculateCostNowRequest { string meter_id = 1; double current_value = 2; }
+message CalculateCostNowResponse {
+  string meter_id = 1;
+  double previous_value = 2;
+  double current_value = 3;
+  double tariff = 4;
+  double amount = 5;
+}
+
+
+

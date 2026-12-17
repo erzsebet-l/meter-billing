@@ -1,0 +1,30 @@
+database:
+  host: "postgres"
+  port: 5432
+  username: "admin"
+  password: "admin"
+  name: "communal_payments"
+  ssl_mode: "disable"
+
+redis:
+  host: "redis"
+  port: 6379
+
+kafka:
+  host: "kafka"
+  port: 9094
+  reading_topic: "meter_reading_events"
+  billing_group: "billing-service"
+
+gateway:
+  http_addr: ":8080"
+  meter_grpc_addr: "meter-service:50051"
+  billing_grpc_addr: "billing-service:50052"
+  swagger_path: "/app/openapi.swagger.json"
+
+MeterServiceSettings:
+  grpc_addr: ":50051"
+  billing_grpc_addr: "billing-service:50052"
+
+BillingServiceSettings:
+  grpc_addr: ":50052"

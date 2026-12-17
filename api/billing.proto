@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package billing;
+option go_package = "github.com/erzsebet-l/meter-billing/internal/pb/billing;billingpb";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service BillingService {
+  rpc SetTariff(SetTariffRequest) returns (Tariff) {
+    option (google.api.http) = { put: "/tariffs/{meter_id}" body: "*" };
+  }
+  rpc GetTariff(GetTariffRequest) returns (Tariff) {
+    option (google.api.http) = { get: "/tariffs/{meter_id}" };
+  }
+  rpc GetLatestCalculation(GetLatestCalculationRequest) returns (Calculation) {
+    option (google.api.http) = { get: "/bills/{meter_id}/latest" };
+  }
+  rpc CalculateCost(CalculateCostRequest) returns (CalculateCostResponse) {
+  }
+}
+
+message SetTariffRequest { string meter_id = 1; double rate = 2; }
+message GetTariffRequest { string meter_id = 1; }
+message Tariff { string meter_id = 1; double rate = 2; }
+message GetLatestCalculationRequest { string meter_id = 1; }
+message Calculation {
+  int64 id = 1;
+  string meter_id = 2;
+  double previous_value = 3;
+  double current_value = 4;
+  double rate = 5;
+  double amount = 6;
+  google.protobuf.Timestamp calculated_at = 7;
+}
+message CalculateCostRequest {
+  string meter_id = 1;
+  double previous_value = 2;
+  double current_value = 3;
+}
+message CalculateCostResponse { double rate = 1; double amount = 2; }
+
+
+

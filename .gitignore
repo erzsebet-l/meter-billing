@@ -1,0 +1,24 @@
+# Переменные окружения и локальные секреты
+.env
+.env.*
+!.env.example
+
+# Результаты сборки и тестов
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.out
+
+# Логи и временные файлы
+*.log
+tmp/
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Настройки IDE
+.idea/

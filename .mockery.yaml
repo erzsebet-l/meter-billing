@@ -1,0 +1,18 @@
+packages:
+  github.com/erzsebet-l/meter-billing/internal/services/meterService:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "{{.InterfaceName}}.go"
+      pkgname: "mocks"
+      structname: "{{.InterfaceName}}"
+    interfaces:
+      Storage:
+  github.com/erzsebet-l/meter-billing/internal/services/billingService:
+    config:
+      dir: "{{.InterfaceDir}}/mocks"
+      filename: "{{.InterfaceName}}.go"
+      pkgname: "mocks"
+      structname: "{{.InterfaceName}}"
+    interfaces:
+      Storage:
+      Cache:
