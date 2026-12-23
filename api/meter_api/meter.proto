@@ -1,0 +1,68 @@
+syntax = "proto3";
+package meter.v1;
+option go_package="github.com/erzsebet-l/meter-billing/internal/pb/meter";
+import "models/meter_models.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service MeterService{
+    rpc GetMeters(GetMetersRequest) returns (GetMetersResponse){
+        option(google.api.http) = {
+            get: "/meters"
+        };
+    }
+    rpc CreateMeter(CreateMeterRequest) returns (CreateMeterResponse){
+        option(google.api.http) = {
+            post: "/meters"
+            body: "*"
+        };
+    }
+    rpc CreateReading(CreateReadingRequest) returns (CreateReadingResponse){
+        option(google.api.http) = {
+            post: "/meters/{meter_id}/readings"
+            body: "*"
+        };
+    }
+    rpc GetReadings(GetReadingsRequest) returns (GetReadingsResponse){
+        option(google.api.http) = {
+            get: "/meters/{meter_id}/readings"
+        };
+    }
+}
+
+message GetMetersRequest{}
+message GetMetersResponse {
+  repeated meter.models.v1.Meter meters = 1;
+}
+
+
+message CreateMeterRequest{
+    string meter_id = 1;
+}
+message CreateMeterResponse{
+    string meter_id = 1;
+    google.protobuf.Timestamp created_at = 2;
+}
+
+
+message CreateReadingRequest{
+    string meter_id = 1;
+    double reading = 2;
+}
+message CreateReadingResponse{
+    int64 id = 1;
+    string meter_id = 2;
+    double value = 3;
+    double previous_value = 4;
+    bool has_previous = 5;
+    google.protobuf.Timestamp recorded_at = 6;
+    double amount = 7;
+}
+
+
+message GetReadingsRequest{
+    string meter_id = 1;
+}
+message GetReadingsResponse {
+  repeated meter.models.v1.Reading readings = 1;
+}

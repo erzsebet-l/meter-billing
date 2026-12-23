@@ -1,0 +1,27 @@
+database:
+  host: postgres
+  port: 5432
+  username: postgres
+  password: "1234"
+  name: meter_billing
+
+kafka:
+  host: kafka
+  port: 9094
+  meter_readings_topic: meter_readings
+
+redis:
+  host: redis
+  port: 6379
+
+MeterServiceSettings:
+  grpc_port: 50051
+  billing_grpc_address: localhost:50052
+
+BillingServiceSettings:
+  grpc_port: 50052
+
+APIGatewaySettings:
+  http_port: 8080
+  meter_grpc_address: localhost:50051
+  billing_grpc_address: localhost:50052

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package  meter.models.v1;
+option go_package = "github.com/erzsebet-l/meter-billing/internal/pb/models";
+import "google/protobuf/timestamp.proto";
+
+message Meter {
+  string meter_id = 1;
+  google.protobuf.Timestamp created_at = 2;
+}
+
+message Reading {
+  int64 id = 1;
+  string meter_id = 2;
+  double value = 3;
+  double previous_value = 4;
+  bool has_previous = 5;
+  google.protobuf.Timestamp recorded_at = 6;
+}
